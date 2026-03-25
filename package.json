@@ -1,0 +1,17 @@
+{
+  "name": "smartthings-token-renewer",
+  "version": "1.0.0",
+  "description": "Headless Playwright automation that renews a SmartThings Personal Access Token and writes it to disk.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "renew": "node src/renewToken.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "playwright": "^1.44.0",
+    "playwright-extra": "^4.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  }
+}
