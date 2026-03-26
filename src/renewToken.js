@@ -247,10 +247,12 @@ async function _extractToken(page, config) {
 /**
  * Write `content` to `filePath` atomically using a temp file + rename.
  * Ensures the directory exists before writing.
+ *
+ * Uses temp file in same directory as output to avoid cross-device link errors.
  */
 async function _writeTokenAtomic(filePath, content) {
   const dir     = path.dirname(filePath);
-  const tmpFile = path.join(os.tmpdir(), `st-token-${Date.now()}.tmp`);
+  const tmpFile = path.join(dir, `.st-token.tmp`);
 
   try {
     fs.mkdirSync(dir, { recursive: true });
